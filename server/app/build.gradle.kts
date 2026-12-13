@@ -1,0 +1,3 @@
+plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
+android { namespace = "com.c2.server"; compileSdk = 34; defaultConfig { applicationId = "com.c2.server"; minSdk = 26; targetSdk = 34 } }
+dependencies { implementation("androidx.core:core-ktx:1.12.0"); implementation("androidx.appcompat:appcompat:1.6.1"); implementation("io.ktor:ktor-server-core:2.3.12"); implementation("io.ktor:ktor-server-netty:2.3.12") }
