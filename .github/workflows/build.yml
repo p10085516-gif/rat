@@ -7,8 +7,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
-      - uses: android-actions/setup-android@v3
-      - run: |
+      - name: Setup Android SDK
+        run: |
+          yes | ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager --licenses || true
+          echo "sdk.dir=${ANDROID_HOME}" > client/local.properties
+      - name: Build client
+        run: |
           cd client
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
@@ -23,8 +27,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
-      - uses: android-actions/setup-android@v3
-      - run: |
+      - name: Setup Android SDK
+        run: |
+          yes | ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager --licenses || true
+          echo "sdk.dir=${ANDROID_HOME}" > server/local.properties
+      - name: Build server
+        run: |
           cd server
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
